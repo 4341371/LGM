@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fecha</title>
+</head>
+<body>
+<h2>Fecha actual</h2>
+<button id="btnFecha">The time is?</button>
+<p id="parraf"></p>
+<button id="btnimg">Show Image</button>
+<img id="imagen" src="" alt=""/>
+<button id="btncolor">Change Color</button>
+<input id="colorInput" type="text">
+<script>
+let btnFecha = document.getElementById("btnFecha");
+let parraf = document.getElementById("parraf");
+let imagen = document.getElementById("imagen");
+let btnimg = document.getElementById("btnimg");
+let btncolor = document.getElementById("btncolor");
+btnFecha.onclick = displayDate;
+btnimg.onclick = displayImage;
+btncolor.onclick = changeColor;
+function displayDate(){
+parraf.innerText = Date();
+parraf.style.color = "green";
+parraf.style.backgroundColor = "red";
+}
+
+function displayImage(){
+imagen.src = "./image.jpg";
+imagen.style.width = "200px";
+}
+
+function changeColor(){
+let color = document.getElementById("color");
+if (color) {
+document.body.style.backgroundColor = color;
+} else {
+    parraf.innerText = "Please enter a valid color.";
+}
+}
+
+</script>
+</body>
+</html>

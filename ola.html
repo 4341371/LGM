@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cuenta atras</title>
+</head>
+<body>
+    <h1>cuenta atras</h1>
+    <script>
+      function contar() {
+        const campo = document.getElementById("countdown");
+        const resultado = document.getElementById("resultado");
+        let contador = parseInt(campo.value);
+        let textoi = 0;
+        while (contador > 0) {
+          textoi = textoi + contador;
+          contador--;
+        }
+        resultado.innerHTML = textoi;
+        resultado.style.color = "red";
+      }
+    </script>
+    <input type="text" id="countdown" value="10">
+    <button onclick="contar()">enviar</button>
+    <p id="resultado"></p>
+
+</body>
+</html>

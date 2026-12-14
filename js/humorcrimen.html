@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<title>Mi primera página con JavaScript (edición ofensiva)</title>
+</head>
+<body>
+<h1>Hola desde HTML</h1>
+<button onclick="funcion()"> click aqui</button>
+<script>
+    let puntos = 0;
+
+    function ofensa(txt){
+        puntos++;
+        console.log(txt);
+    }
+
+    function preguntar(txt, defecto){
+        let r = prompt(txt);
+        if (r === null || r.trim() === "") return defecto;
+        return r.trim();
+    }
+
+    function funcion (){
+
+        let nombre = preguntar("nombre?", "Don Nadie");
+        let edad = parseInt(preguntar("edad?", "0"), 10);
+        if (isNaN(edad)) edad = 0;
+        let peso = parseFloat(preguntar("¿cuánto pesas en kg?", "80"));
+        if (isNaN(peso)) peso = 80;
+        let altura = parseFloat(preguntar("¿cuánto mides en cm?", "170"));
+        if (isNaN(altura)) altura = 170;
+        let africa = preguntar("¿Eres africano? (si/no)", "no");
+        let vivienda = preguntar("¿Vives con tus padres? (si/no)", "si");
+        let pueblo = preguntar("¿Eres de pueblo o de ciudad?", "ciudad");
+        let sueldo = parseFloat(preguntar("¿cuánto cobras al mes (€)?", "0"));
+        if (isNaN(sueldo)) sueldo = 0;
+        let coche = parseInt(preguntar("¿cuántos km tiene tu coche? (0 si no tienes)", "0"), 10);
+        if (isNaN(coche)) coche = 0;
+        let movil = preguntar("¿Qué móvil usas?", "uno viejo");
+        let so = preguntar("¿Qué sistema operativo usas?", "windows");
+        let equipo = preguntar("¿De qué equipo de fútbol eres?", "ninguno");
+        let politica = preguntar("¿Eres de derechas o de izquierdas?", "paso");
+        let reggaeton = preguntar("¿Te gusta el reggaetón? (si/no)", "si");
+        let tiktok = parseFloat(preguntar("¿Cuántas horas al día en TikTok?", "3"));
+        if (isNaN(tiktok)) tiktok = 3;
+        let excel = preguntar("¿Sabes usar Excel? (si/no)", "no");
+        let novia = preguntar("¿Tienes pareja? (si/no)", "no");
+        let gym = preguntar("¿Vas al gimnasio? (si/no)", "no");
+
+        console.log("Hola " + nombre);
+        console.log("Tienes " + edad + ", bienvenido");
+
+        if (edad <= 18) {
+            ofensa("Eres menor de edad, vuelve cuando tengas la cartilla del banco.");
+        } else {
+            console.log("Eres mayor de edad, ya puedes endeudarte como los adultos.");
+        }
+
+        if (edad <= 70) {
+            console.log("Eres joven");
+        } else {
+            ofensa("Eres viejo, huele a alcanfor hasta por el altavoz.");
+        }
+
+        if (nombre.toLowerCase() === "hog rider") {
+            ofensa("Eres un monta puercos muy puerco");
+        } else {
+            console.log("Eres normal, no tienes retraso mental");
+        }
+
+        if (nombre.toLowerCase() === "hog rider" && edad <= 18) {
+            ofensa("Eres un niño rata");
+        } else {
+            console.log("comes mucha mortadela, gracias por tu tiempo");
+        }
+
+        if (edad >= 67) {
+            ofensa("Eres un anciano, deberías estar viendo La Promesa.");
+        } else {
+            console.log("Eres joven, no te preocupes");
+        }
+
+        if (africa === "si") {
+            ofensa("Eres negro");
+        } else {
+            console.log("No eres negro, menos mal");
+            console.log("Pagina web patrocinada por EEUU");
+        }
+
+        // IMC
+        let imc = peso / ((altura / 100) * (altura / 100));
+        if (imc >= 30) {
+            ofensa("IMC de " + imc.toFixed(1) + ": técnicamente eres un sofá con patas.");
+        } else if (imc >= 25) {
+            ofensa("IMC de " + imc.toFixed(1) + ": estás en el límite, suelta el pan.");
+        } else if (imc < 18.5) {
+            ofensa("IMC de " + imc.toFixed(1) + ": un golpe de viento y sales volando.");
+        } else {
+            console.log("IMC de " + imc.toFixed(1) + ": normal, enhorabuena por existir así.");
+        }
+
+        if (altura < 165) {
+            ofensa("Mides " + altura + " cm: llegas al mostrador y no al estante de arriba.");
+        } else if (altura > 190) {
+            ofensa("Mides " + altura + " cm: pagas dos billetes de avión y te dan la espalda por defecto.");
+        } else {
+            console.log("Altura estándar, nadie te mira en la calle.");
+        }
+
+        if (vivienda === "si") {
+            ofensa("Vives con tus padres, tu nevera es gratis y aún así te quejas.");
+        } else {
+            console.log("Vives solo, pagas alquiler como un campeón.");
+        }
+
+        if (pueblo === "pueblo") {
+            ofensa("Eres de pueblo: tu fibra óptica es una paloma con un cable.");
+        } else {
+            ofensa("Eres de ciudad: no sabes lo que es un huerto y te da miedo el silencio.");
+        }
+
+        if (sueldo <= 0) {
+            ofensa("Cobras 0 €: oficialmente un parásito con carné.");
+        } else if (sueldo < 1200) {
+            ofensa("Cobras " + sueldo + " €: trabajas por amor al arte y al gazpacho.");
+        } else if (sueldo > 4000) {
+            ofensa("Cobras " + sueldo + " €: tú no eres un trabajador, eres un accionista disfrazado.");
+        } else {
+            console.log("Sueldo decente, no te lo gastes todo en tonterías.");
+        }
+
+        if (coche === 0) {
+            ofensa("No tienes coche, dependes del bus como un adolescente.");
+        } else if (coche > 250000) {
+            ofensa("Tu coche tiene " + coche + " km: es más viejo que el 1863 y suena a moto de agua.");
+        } else {
+            console.log("Coche con " + coche + " km, todavía te lleva, no presumas.");
+        }
+
+        let m = movil.toLowerCase();
+        if (m.includes("iphone")) {
+            ofensa("Usas iPhone: pagas el doble por lo mismo y lo llamas 'experiencia'.");
+        } else if (m.includes("xiaomi") || m.includes("redmi")) {
+            ofensa("Usas Xiaomi: tienes más anuncios en el móvil que en la tele.");
+        } else if (m.includes("samsung")) {
+            ofensa("Usas Samsung: te pasas el día en Ajustes buscando cómo quitar el bloatware.");
+        } else {
+            console.log("Móvil " + movil + ": exótico, respetable, raro.");
+        }
+
+        let s = so.toLowerCase();
+        if (s.includes("windows")) {
+            ofensa("Usas Windows: tu PC se actualiza justo cuando ibas a entregar algo.");
+        } else if (s.includes("linux")) {
+            ofensa("Usas Linux: llevas 6 horas configurando una impresora y aún así lo recomiendas.");
+        } else if (s.includes("mac")) {
+            ofensa("Usas Mac: presumes de diseño mientras no sabes descomprimir un ZIP.");
+        } else {
+            console.log("SO " + so + ": nadie sabe si es bueno, pero valiente sí eres.");
+        }
+
+        let e = equipo.toLowerCase();
+        if (e.includes("madrid")) {
+            ofensa("Eres del Madrid: te crees con derecho a todo, incluido el aparcamiento en doble fila.");
+        } else if (e.includes("barça") || e.includes("barca")) {
+            ofensa("Eres del Barça: 'més que un club' y menos que un sueldo estable.");
+        } else if (e.includes("atleti")) {
+            ofensa("Eres del Atleti: sufres por contrato y lo llamas sentimiento.");
+        } else {
+            console.log("Equipo " + equipo + ": ni te va ni te viene, como a todos.");
+        }
+
+        let p = politica.toLowerCase();
+        if (p.includes("derecha")) {
+            ofensa("Eres de derechas: tu solución a todo es bajar impuestos y subir el garaje.");
+        } else if (p.includes("izquierda")) {
+            ofensa("Eres de izquierdas: repartes el mundo en un grupo de WhatsApp y no pagas la ronda.");
+        } else {
+            ofensa("Pasas de política: por eso todo te va mal y no sabes por qué.");
+        }
+
+        if (reggaeton === "si") {
+            ofensa("Te gusta el reggaetón: tres acordes y un 'bebé' bastan para tu oído.");
+        } else {
+            ofensa("No te gusta el reggaetón: eres insoportable en cualquier fiesta.");
+        }
+
+        if (tiktok >= 4) {
+            ofensa("Estás " + tiktok + " h al día en TikTok: tu cerebro ya es un carrusel de 15 segundos.");
+        } else {
+            console.log("Solo " + tiktok + " h de TikTok, tienes fuerza de voluntad, o eso dices.");
+        }
+
+        if (excel === "si") {
+            console.log("Sabes Excel, sirves para algo, no te lo estropeen.");
+        } else {
+            ofensa("No sabes Excel: cuando te pidan 'una hoja de cálculo' te pondrás a llorar.");
+        }
+
+        if (novia === "no") {
+            ofensa("Sin pareja: tu plan del sábado es la nevera y el móvil al 12%.");
+        } else {
+            ofensa("Tienes pareja: enhorabuena, ahora discutes por cómo se pone el lavavajillas.");
+        }
+
+        if (gym === "si") {
+            console.log("Vas al gimnasio: se te nota en que lo mencionas cada día.");
+        } else {
+            ofensa("No vas al gimnasio: tu espalda es una interrogación en forma de persona.");
+        }
+
+        let negro = preguntar("¿en qué año se liberó el negro?", "0");
+        if (negro === "1863") {
+            ofensa("Correcto, eres libre");
+        } else {
+            ofensa("Incorrecto, vas a ir a los campos de algodón!!!!!");
+        }
+
+        // veredicto final
+        let titulos = [
+            "un cuñado de manual",
+            "un ser humano funcional con carencias",
+            "el típico que corrige a la profe",
+            "una estadística andante",
+            "alguien que come mortadela con cuchara"
+        ];
+        let titulo = titulos[Math.floor(Math.random() * titulos.length)];
+
+        console.log("=====================================");
+        console.log("PUNTUACIÓN DE OFENSAS: " + puntos);
+        console.log("Has sido clasificado oficialmente como: " + titulo);
+        if (puntos >= 16) {
+            console.log("Nivel: carne de meme. Guarda este resultado.");
+        } else if (puntos >= 10) {
+            console.log("Nivel: aceptable. Podrías ir a una quedada sin que te echen.");
+        } else {
+            console.log("Nivel: sospechosamente perfecto, seguro que mientes en algo.");
+        }
+        console.log("Pagina web patrocinada por EEUU. Fin del reconocimiento.");
+    }
+</script>
+</body>
+</html>

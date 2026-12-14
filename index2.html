@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Lorca Taller del Tiempo</title>
+	<style>
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			padding: 10px;
+			color: #080808;
+			font: 14px Arial, Helvetica, sans-serif;
+			background: #fff;
+		}
+		.page { max-width: 1000px; margin: 0 auto; }
+		.topbar {
+			height: 50px;
+			display: flex;
+			align-items: flex-start;
+			justify-content: space-between;
+		}
+		.brand { display: flex; align-items: center; height: 47px; color: #101010; }
+		.brand-mark { font-size: 34px; line-height: 1; margin-right: 7px; transform: scaleX(.8); }
+		.brand-name { font-size: 21px; font-weight: 700; letter-spacing: 5px; line-height: 22px; }
+		.brand-sub { display: block; font-size: 11px; font-style: italic; letter-spacing: 0; text-align: right; line-height: 12px; }
+		.social { display: flex; gap: 5px; }
+		.social a {
+			width: 41px; height: 42px; border: 1px solid #222; padding: 4px;
+			display: grid; place-items: center; color: white; text-decoration: none;
+		}
+		.social span { width: 29px; height: 30px; display: grid; place-items: center; font-weight: bold; font-size: 22px; }
+		.facebook { background: #365b9d; }
+		.twitter { background: #25bce8; font-size: 17px !important; }
+		.youtube { background: #f00000; font-size: 17px !important; }
+		.hero {
+			height: 250px;
+			overflow: hidden;
+			border: 1px solid #aaa;
+			background: #82c8ec;
+		}
+		.hero img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; }
+		nav { display: grid; grid-template-columns: repeat(5, 1fr); margin: 3px 0 14px; }
+		nav a {
+			min-height: 50px; border: 1px solid #111; background: #ffdf68;
+			display: grid; place-items: center; text-align: center; padding: 8px;
+			color: #080808; font-weight: bold; text-decoration: none;
+		}
+		nav a + a { border-left: 0; }
+		nav a:hover { background: #ffd343; }
+		.content { display: grid; grid-template-columns: minmax(0, 3fr) minmax(205px, 1.17fr); border: 1px solid #111; }
+		.stories { min-width: 0; }
+		.story { display: grid; grid-template-columns: 112px 1fr; min-height: 177px; border-bottom: 1px solid #555; }
+		.story:last-child { border-bottom: 0; }
+		.story img { width: 112px; height: 177px; object-fit: cover; object-position: center; border-right: 1px solid #555; }
+		.story-copy { padding: 23px 15px 12px; }
+		.story h2 { margin: 10px 0 18px; color: #0050ad; font-size: 16px; line-height: 21px; }
+		.story p { margin: 0; line-height: 19px; }
+		aside { padding: 92px 14px 20px; background: #c5ffa8; border-left: 1px solid #555; }
+		aside h2 { margin: 0 0 31px; font-size: 13px; font-weight: normal; }
+		aside ul { margin: 0; padding-left: 24px; line-height: 18px; }
+		footer {
+			min-height: 68px; border: 1px solid #111; border-top: 0; background: #dcdcff;
+			display: grid; place-content: center; text-align: center; padding: 10px;
+			font-size: 9px; line-height: 14px;
+		}
+		@media (min-width: 1000px) {
+			.hero { height: 330px; }
+			.story { min-height: 195px; }
+			.story img { height: 195px; }
+		}
+		@media (max-width: 600px) {
+			body { padding: 8px; }
+			.topbar { height: 48px; }
+			.brand-name { font-size: 17px; letter-spacing: 3px; }
+			.brand-mark { font-size: 28px; }
+			.social a { width: 33px; height: 34px; padding: 3px; }
+			.social span { width: 25px; height: 26px; font-size: 18px; }
+			.hero { height: 180px; }
+			nav { grid-template-columns: repeat(2, 1fr); margin-bottom: 10px; }
+			nav a { min-height: 43px; }
+			nav a + a { border-left: 1px solid #111; }
+			nav a:nth-child(even) { border-left: 0; }
+			nav a:last-child { grid-column: span 2; }
+			.content { grid-template-columns: 1fr; }
+			.story { grid-template-columns: 92px 1fr; min-height: 160px; }
+			.story img { width: 92px; height: 160px; }
+			.story-copy { padding: 12px; }
+			.story h2 { font-size: 14px; line-height: 19px; margin: 4px 0 12px; }
+			.story p { font-size: 13px; line-height: 17px; }
+			aside { padding: 20px 16px; border-left: 0; border-top: 1px solid #555; }
+			aside h2 { margin-bottom: 12px; }
+			aside ul { columns: 2; }
+		}
+	</style>
+</head>
+<body>
+	<div class="page">
+		<header class="topbar">
+			<div class="brand" aria-label="Lorca Taller del Tiempo">
+				<span class="brand-mark" aria-hidden="true">◧</span>
+				<div><span class="brand-name">LORCA</span><span class="brand-sub">taller del tiempo</span></div>
+			</div>
+			<div class="social" aria-label="Redes sociales">
+				<a href="#facebook" aria-label="Facebook"><span class="facebook">f</span></a>
+				<a href="#twitter" aria-label="Twitter"><span class="twitter">♥</span></a>
+				<a href="#youtube" aria-label="YouTube"><span class="youtube">▶</span></a>
+			</div>
+		</header>
+
+		<div class="hero">
+			<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Panoramica_Castillo_de_Lorca_y_barrios_Altos.jpg/1920px-Panoramica_Castillo_de_Lorca_y_barrios_Altos.jpg" alt="Panorámica del castillo y los barrios altos de Lorca">
+		</div>
+
+		<nav aria-label="Navegación principal">
+			<a href="#visita">Planifica tu visita</a>
+			<a href="#hacer">Qué hacer</a>
+			<a href="#lorca">Vive Lorca y más</a>
+			<a href="#conocenos">Conócenos</a>
+			<a href="#entradas">Entradas</a>
+		</nav>
+
+		<main class="content">
+			<section class="stories" aria-label="Noticias y actividades">
+				<article class="story">
+					<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Ezpata_erraldoia_Lorcako_Gazteluan_-_panoramio.jpg/500px-Ezpata_erraldoia_Lorcako_Gazteluan_-_panoramio.jpg" alt="Espada gigante en el castillo de Lorca">
+					<div class="story-copy">
+						<h2>Visita especial San Clemente para los colegios de Lorca</h2>
+						<p>Lorca Taller del Tiempo ofrece unas visitas especiales para los colegios de Lorca para celebrar la conquista de la ciudad hace más de 700 años.</p>
+					</div>
+				</article>
+				<article class="story">
+					<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Ezpata_erraldoia_Lorcako_Gazteluan_-_panoramio.jpg/500px-Ezpata_erraldoia_Lorcako_Gazteluan_-_panoramio.jpg" alt="Espada gigante en el castillo de Lorca">
+					<div class="story-copy">
+						<h2>Visita especial San Clemente para los colegios de Lorca</h2>
+						<p>Lorca Taller del Tiempo ofrece unas visitas especiales para los colegios de Lorca para celebrar la conquista de la ciudad hace más de 700 años.</p>
+					</div>
+				</article>
+			</section>
+			<aside id="visita">
+				<h2>PLANIFICA TU VISITA</h2>
+				<ul>
+					<li>Horarios y entradas.</li>
+					<li>Cómo llegar.</li>
+					<li>Reserva de grupos.</li>
+					<li>Visitas exclusivas.</li>
+					<li>Eventos y Celebraciones.</li>
+					<li>Normas y servicios.</li>
+					<li>Preguntas frecuentes.</li>
+				</ul>
+			</aside>
+		</main>
+
+		<footer>
+			<div>Lorcatur, Lorca Taller del Tiempo SAU - Antiguo Convento de la Merced - Puerta de San Ginés, s/n - 30800 Lorca - Región de Murcia - España</div>
+			<div>www.lorcatallerdeltiempo.com - info@lorcatallerdeltiempo.com</div>
+		</footer>
+	</div>
+</body>
+</html>

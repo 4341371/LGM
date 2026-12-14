@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cambiar color de fondo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: white;
+      margin: 0;
+      padding: 20px;
+    }
+    .contenedor {
+      max-width: 400px;
+      margin: 40px auto;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      background-color: #f8f9fa;
+    }
+    h1 {
+      text-align: center;
+      margin-top: 0;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+    input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid #bbb;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 7px 12px;
+      border-radius: 4px;
+      border: none;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #mensaje {
+      margin-top: 10px;
+      min-height: 20px;
+      font-weight: 600;
+      color: #c0392b; /* solo color, sin clases */
+    }
+    .imagen-contenedor {
+      margin-top: 18px;
+      text-align: center;
+    }
+    .imagen-contenedor img {
+      max-width: 100%;
+      border-radius: 6px;
+      height: 200px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+      <h1>Cambiar color de fondo</h1>
+
+    <label for="colorInput">Escribe un color en inglés o '#XXXXXX':</label>
+    <input type="text" id="colorInput" placeholder="Ej: red, blue, green, #AA22FF">
+
+    <button id="btnCambiar">Cambiar color</button>
+
+    <p id="mensaje"></p>
+
+ <div class="imagen-contenedor">
+      <img id="imagenFondo" src="dia-cielo.png" alt="Escena diurna" />
+      <br>
+      <button id="btnCambiarImagen">Cambiar imagen (día / noche)</button>
+    </div>
+
+  </div>
+
+  <script>
+    // Capturamos los elementos necesarios
+    const inputColor = document.getElementById("colorInput");
+    const botonCambiar = document.getElementById("btnCambiar");
+    const mensaje = document.getElementById("mensaje");
+    const imagenFondo = document.getElementById("imagenFondo");
+    const botonCambiarImagen = document.getElementById("btnCambiarImagen");
+
+    // Función del botón de cambiar el color
+    botonCambiar.addEventListener("click", function () {
+      // Recogemos el valor del input
+      const color = inputColor.value.trim();
+
+      // Si está vacío, mostramos error
+      if (color === "") {
+        mensaje.textContent = "Introduce un color.";
+        return;
+      }
+
+      // Intentamos aplicar el color
+      if (CSS.supports("color", color)) {
+        document.body.style.backgroundColor = color;
+
+        // Borramos el mensaje de error si lo hubiera
+        mensaje.textContent = "";
+      } else {
+        mensaje.textContent = "Ese color no es válido.";
+      }
+    });
+
+    // Variable inicializada a día
+    let esDia = true;
+
+    // Función del botón de cambio de imagen
+    botonCambiarImagen.addEventListener("click", function () {
+      if (esDia) {
+        imagenFondo.src = "puesta-sol.png";
+        imagenFondo.alt = "Escena al atardecer";
+        esDia = false;
+      } else {
+        imagenFondo.src = "dia-cielo.png";
+        imagenFondo.alt = "Escena diurna";
+        esDia = true;
+      }
+    });
+  </script>
+</body>
+</html>

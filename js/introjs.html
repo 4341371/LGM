@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"/>
+<title>Mi primera página con JavaScript</title>
+</head>
+<body>
+<h1>Hola desde HTML</h1>
+<button onclick="funcion()"> click aqui</button>
+
+<script>
+    function funcion (){  
+    let nombre = prompt("nombre?");
+    let edad = prompt("edad?")
+    console.log("Hola " + nombre);
+    console.log("Tienes " + edad,  ", bienvenido")
+    if (edad <= 18) {
+        console.log("Eres menor de edad");
+    } else {
+        console.log("Eres mayor de edad");
+    }  
+
+    if (edad <= 70){
+        console.log("Eres joven");
+    } else {
+        console.log("Eres viejo");
+    }
+
+ }
+
+
+    
+</script>
+</body>
+</html>

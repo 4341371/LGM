@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gato dentro o fuera de la caja</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f8f8f8;
+            color: #1a3d62;
+        }
+
+        main {
+            width: 100%;
+            padding: 18px 0 30px;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0 0 18px;
+            color: #000000;
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            line-height: 1.1;
+        }
+
+        p {
+            margin: 0 0 26px;
+            padding: 0 20px;
+            font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 280px 1fr;
+            align-items: center;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        #gato {
+            width: 280px;
+            height: 220px;
+            object-fit: contain;
+            display: block;
+        }
+
+        button {
+            min-width: 230px;
+            max-width: 320px;
+            margin: 0 auto;
+            padding: 11px 24px;
+            border: 0;
+            border-radius: 999px;
+            background: #530911;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            font-size: 1.15rem;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgb(239 72 88 / 18%);
+        }
+
+        button:hover {
+            background: #d93648;
+        }
+
+        button:focus-visible {
+            outline: 3px solid #6e9ec9;
+            outline-offset: 4px;
+        }
+
+        @media (max-width: 850px) {
+            .controls {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            #gato {
+                grid-row: 1;
+                margin: 0 auto;
+            }
+
+            button {
+                width: min(320px, 80vw);
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Gato dentro o fuera de la caja</h1>
+        <p id="h2">Vamos a cambiar el HTML mediante JavaScript, en este caso con el atributo src de la imagen.</p>
+
+        <div class="controls">
+            <button type="button" onclick="sacarGato()">Saca al gato</button>
+            <img id="gato" src="cat-in-box.png" alt="Gato en una caja">
+            <button type="button" onclick="meterGato()">Mete al gato</button>
+        </div>
+    </main>
+
+    <script>
+        const imagenGato = document.getElementById("gato");
+        const titulo = document.getElementById("h2");
+
+        function sacarGato() {
+            imagenGato.src = "cat-out-box.png";
+            imagenGato.alt = "Gato fuera de la caja";
+            titulo.innerHTML   = "Gato <u>fuera</u> de la caja";
+        }
+
+        function meterGato() {
+            imagenGato.src = "cat-in-box.png";
+            imagenGato.alt = "Gato dentro de la caja";
+            titulo.innerHTML = "Gato <u>dentro</u> de la caja";
+        }
+
+    </script>
+</body>
+</html>
